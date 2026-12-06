@@ -488,6 +488,59 @@ const TEMALAR = {
       },
     },
   },
+  gece: {
+    ikon:"🌙", tamEkran:true, cikis:"assets/gece/cikis.webp", kurtulus:"assets/gece/kurtulus.webp",
+    sahne:[
+      {bg:"assets/gece/oda1.webp", n:[{x:10,y:45,w:23,h:31,ses:"gece/masa"},{x:66,y:32,w:16,h:40,ses:"gece/dolap"}]},
+      {bg:"assets/gece/oda2.webp", n:[{x:11,y:37,w:26,h:25,ses:"gece/sise"},{x:68,y:42,w:28,h:21,ses:"gece/yanardag"}]},
+      {bg:"assets/gece/oda3.webp", n:[{x:12,y:22,w:21,h:52,ses:"gece/merdiven"},{x:63,y:30,w:33,h:42,ses:"gece/kitap"}]},
+      {bg:"assets/gece/oda4.webp", n:[{x:15,y:30,w:24,h:43,ses:"gece/piyano"},{x:59,y:39,w:28,h:34,ses:"gece/davul"}]},
+    ],
+    amb:["gece/amb1","gece/amb2","gece/amb3","gece/amb4"], ambCikis:"gece/amb_cikis",
+    parca:["toz","buhar","toz",""], parcaCikis:"",
+    efekt:[
+      {fx:["yagmur","simsek"], pencere:{x:30,y:26,w:34,h:21}, isik:[{x:24,y:50,r:6,tip:"alev",c:"rgba(255,190,100,.45)"},{x:63,y:50,r:4,tip:"parilti",c:"rgba(200,130,255,.4)"}]},
+      {fx:["yagmur","simsek"], pencere:{x:40,y:23,w:28,h:28}, isik:[{x:23.5,y:56,r:5,tip:"parilti",c:"rgba(110,255,140,.4)"},{x:33,y:58,r:5,tip:"parilti",c:"rgba(190,120,255,.4)"},{x:78,y:48,r:7,tip:"alev",c:"rgba(255,140,60,.5)"},{x:14,y:46,r:4,tip:"alev",c:"rgba(255,200,120,.35)"},{x:93,y:44,r:4,tip:"alev",c:"rgba(255,200,120,.35)"}]},
+      {fx:["yagmur","simsek"], pencere:{x:37,y:24,w:24,h:30}, isik:[{x:45.5,y:28.5,r:8,tip:"parilti",c:"rgba(200,220,255,.4)"},{x:78,y:36,r:6,tip:"alev",c:"rgba(255,200,110,.45)"},{x:56,y:60,r:4,tip:"parilti",c:"rgba(200,130,255,.4)"},{x:41,y:57,r:3.5,tip:"parilti",c:"rgba(120,255,170,.35)"}]},
+      {fx:["yagmur","simsek"], pencere:{x:36,y:25,w:27,h:19}, isik:[{x:23,y:33,r:6,tip:"alev",c:"rgba(255,200,110,.45)"},{x:58,y:57,r:3.5,tip:"parilti",c:"rgba(200,130,255,.35)"},{x:47,y:55,r:3.5,tip:"parilti",c:"rgba(255,210,120,.35)"}]},
+    ],
+    efektCikis:{fx:["yagmur","simsek"], pencere:{x:33,y:24,w:34,h:46}, isik:[{x:26,y:38,r:5,tip:"alev",c:"rgba(255,200,110,.45)"},{x:73,y:38,r:5,tip:"alev",c:"rgba(255,200,110,.45)"},{x:49,y:58.5,r:9,tip:"parilti",c:"rgba(255,215,120,.35)"},{x:13,y:46,r:8,tip:"parilti",c:"rgba(255,220,140,.25)"}]},
+    efektKurtulus:{isik:[{x:24,y:53,r:12,tip:"parilti",c:"rgba(255,220,140,.45)"}]},
+    gok:["gece/gok1","gece/gok2"],
+    anlik:[null,null,null,null], kazanEk:"gece/zil",
+    sesler:["gece/masa","gece/dolap","gece/sise","gece/yanardag","gece/merdiven","gece/kitap","gece/piyano","gece/davul","gece/gok1","gece/gok2","gece/zil",
+      "gece/amb1","gece/amb2","gece/amb3","gece/amb4","gece/amb_cikis"],
+    metin:{
+      tr:{
+        ust:"Okulda Bir Gece", oda:"Oda", soruUst:(o,n)=>`${o}. oda · ${n}`,
+        hikaye:"Bilim şenliğinden sonra projeni toplarken okulun kapıları kilitlendi! Nöbetçi öğretmen ana kapının şifresini dört odaya saklamış. Her odada bir nesne seç, sorusunu çöz, rakamı topla ve okuldan çık!",
+        yol:["1 · Sınıf","2 · Fen Laboratuvarı","3 · Kütüphane","4 · Müzik Odası","🚪 Ana Kapı"],
+        odalar:[
+          {ad:"Sınıf", soru:"Masa mı, dolap mı?", n:["🌍 Öğretmen Masası","🎒 Sınıf Dolabı"]},
+          {ad:"Fen Laboratuvarı", soru:"Şişeler mi, yanardağ mı?", n:["🧪 Renkli Şişeler","🌋 Yanardağ Maketi"]},
+          {ad:"Kütüphane", soru:"Raf mı, okuma köşesi mi?", n:["📚 Yüksek Raf","📖 Okuma Köşesi"]},
+          {ad:"Müzik Odası", soru:"Piyano mu, davul mu?", n:["🎹 Piyano","🥁 Davul Seti"]},
+        ],
+        cikisAd:"Ana Kapı", cikisa:"Ana kapıya ➜", sonraki:"Sonraki odaya ➜",
+        kodUst:"Ana kapı", kodMetin:"Kapıyı açmak için dört rakamı oda sırasıyla gir",
+        kazandin:"Kapı açıldı, okuldan çıktın!", sonUstK:"Yağmur dindi, okulun üstünde gökkuşağı var", sonUstY:"Kapı kilitli kaldı",
+      },
+      en:{
+        ust:"A Night at School", oda:"Room", soruUst:(o,n)=>`Room ${o} · ${n}`,
+        hikaye:"While you packed up your science fair project, the school doors locked! The teacher on duty hid the front door code in four rooms. In each room pick an object, solve its question, collect the digit and get out!",
+        yol:["1 · Classroom","2 · Science Lab","3 · Library","4 · Music Room","🚪 Front Door"],
+        odalar:[
+          {ad:"Classroom", soru:"The desk or the cupboard?", n:["🌍 Teacher's Desk","🎒 Class Cupboard"]},
+          {ad:"Science Lab", soru:"The flasks or the volcano?", n:["🧪 Colorful Flasks","🌋 Volcano Model"]},
+          {ad:"Library", soru:"The shelf or the reading corner?", n:["📚 Tall Shelf","📖 Reading Corner"]},
+          {ad:"Music Room", soru:"The piano or the drums?", n:["🎹 Piano","🥁 Drum Kit"]},
+        ],
+        cikisAd:"Front Door", cikisa:"To the front door ➜", sonraki:"Next room ➜",
+        kodUst:"Front door", kodMetin:"Enter the four digits in room order to open the door",
+        kazandin:"The door is open, you made it out!", sonUstK:"The rain stopped, a rainbow over the school", sonUstY:"The door stayed locked",
+      },
+    },
+  },
 };
 const TEMA_AD = TEMALAR[V.tema] ? V.tema : "okul";
 const TEMA = TEMALAR[TEMA_AD];
