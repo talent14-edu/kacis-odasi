@@ -276,17 +276,72 @@ const EN = {
   ],
   cikisAd:"Exit Door",
 };
-const T = DIL === "en" ? EN : TR;
+// ---------- Temalar: her tema kendi görsel, nesne kutusu, ses ve metnini getirir ----------
+// Nesne kutuları resimlere göre ölçüldü (yüzde, 3:2 sahne). ses = assets/ses/<ad>.mp3
+const TEMALAR = {
+  okul: {
+    ikon:"🔐", cikis:"assets/cikis.webp", kurtulus:"assets/kurtulus.webp",
+    sahne:[
+      {bg:"assets/oda1.webp", n:[{x:10,y:13,w:23,h:64,ses:"nesne_ahsap"},{x:67,y:9,w:28,h:71,ses:"nesne_ahsap"}]},
+      {bg:"assets/oda2.webp", n:[{x:6,y:4,w:29,h:76,ses:"nesne_ahsap"},{x:65,y:46,w:31,h:34,ses:"nesne_ahsap"}]},
+      {bg:"assets/oda3.webp", n:[{x:3,y:20,w:35,h:54,ses:"nesne_tekno"},{x:70,y:6,w:28,h:73,ses:"nesne_tekno"}]},
+      {bg:"assets/oda4.webp", n:[{x:6,y:28,w:21,h:42,ses:"nesne_kasa"},{x:74,y:4,w:19,h:85,ses:"nesne_ahsap"}]},
+    ],
+    amb:["ambiyans","ambiyans","ambiyans","ambiyans"], ambCikis:"ambiyans", parca:["toz","toz","toz","toz"], parcaCikis:"toz",
+    anlik:[null,null,null,null], kazanEk:null, sesler:[],
+    metin:{tr:{}, en:{}},
+  },
+  ciftlik: {
+    ikon:"🌾", cikis:"assets/ciftlik/cikis.webp", kurtulus:"assets/ciftlik/kurtulus.webp",
+    sahne:[
+      {bg:"assets/ciftlik/oda1.webp", n:[{x:7,y:20,w:28,h:60,ses:"nesne_ahsap"},{x:62,y:26,w:31,h:54,ses:"ciftlik/saman"}]},
+      {bg:"assets/ciftlik/oda2.webp", n:[{x:4,y:18,w:29,h:60,ses:"ciftlik/kuyu"},{x:61,y:22,w:31,h:56,ses:"ciftlik/kumes"}]},
+      {bg:"assets/ciftlik/oda3.webp", n:[{x:4,y:11,w:35,h:52,ses:"ciftlik/korkuluk"},{x:59,y:28,w:38,h:41,ses:"ciftlik/traktor"}]},
+      {bg:"assets/ciftlik/oda4.webp", n:[{x:3,y:20,w:32,h:47,ses:"ciftlik/ocak"},{x:68,y:9,w:28,h:54,ses:"ciftlik/kiler"}]},
+    ],
+    amb:["ciftlik/amb1","ciftlik/amb2","ciftlik/amb3","ciftlik/amb4"], ambCikis:"ciftlik/amb_cikis",
+    parca:["saman","toz","ates","kivilcim"], parcaCikis:"toz",
+    anlik:["ciftlik/inek",null,null,null], kazanEk:"ciftlik/horoz",
+    sesler:["ciftlik/saman","ciftlik/kuyu","ciftlik/kumes","ciftlik/korkuluk","ciftlik/traktor","ciftlik/ocak","ciftlik/kiler","ciftlik/inek","ciftlik/horoz",
+      "ciftlik/amb1","ciftlik/amb2","ciftlik/amb3","ciftlik/amb4","ciftlik/amb_cikis"],
+    metin:{
+      tr:{
+        ust:"Çiftlikte Kaçış", oda:"Durak", soruUst:(o,n)=>`${o}. durak · ${n}`,
+        hikaye:"Güneş batarken ahırın kapısı rüzgârla çarpıp kilitlendi! Çiftçi Dede dört anahtar rakamını çiftliğin dört köşesine saklamış. Her durakta iki yol var: birini seç, sorusunu çöz, rakamı topla ve şafak sökerken çiftlik kapısını aç!",
+        yol:["1 · Ahır","2 · Avlu","3 · Bostan","4 · Çiftlik Evi","🌅 Çiftlik Kapısı"],
+        odalar:[
+          {ad:"Ahır", soru:"Ahır kapısı mı, saman balyaları mı?", n:["🚪 Ahır Kapısı","🌾 Saman Balyası"]},
+          {ad:"Avlu", soru:"Kuyuya mı bakalım, kümese mi?", n:["🪣 Kuyu","🐔 Kümes"]},
+          {ad:"Bostan", soru:"Korkuluk mu, traktör mü?", n:["🌽 Korkuluk","🚜 Traktör"]},
+          {ad:"Çiftlik Evi", soru:"Ocağa mı bakalım, kilere mi?", n:["🔥 Ocak","🍯 Kiler"]},
+        ],
+        cikisAd:"Çiftlik Kapısı", cikisa:"Çiftlik kapısına ➜", sonraki:"Sonraki durağa ➜",
+        kodUst:"Çiftlik kapısı", kodMetin:"Asma kilidi açmak için dört rakamı durak sırasıyla gir",
+        kazandin:"Çiftlikten kaçtın!", sonUstK:"Gün doğdu, özgürsün", sonUstY:"Kapı kilitli kaldı",
+      },
+      en:{
+        ust:"Farm Escape", oda:"Stop", soruUst:(o,n)=>`Stop ${o} · ${n}`,
+        hikaye:"At sunset the wind slammed the barn door shut and locked it! Grandpa Farmer hid four key digits around the farm. Each stop has two paths: pick one, solve its question, collect the digit and open the farm gate at dawn!",
+        yol:["1 · Barn","2 · Farmyard","3 · Vegetable Patch","4 · Farmhouse","🌅 Farm Gate"],
+        odalar:[
+          {ad:"Barn", soru:"The barn door or the hay bales?", n:["🚪 Barn Door","🌾 Hay Bales"]},
+          {ad:"Farmyard", soru:"Check the well or the chicken coop?", n:["🪣 Well","🐔 Chicken Coop"]},
+          {ad:"Vegetable Patch", soru:"The scarecrow or the tractor?", n:["🌽 Scarecrow","🚜 Tractor"]},
+          {ad:"Farmhouse", soru:"The fireplace or the pantry?", n:["🔥 Fireplace","🍯 Pantry"]},
+        ],
+        cikisAd:"Farm Gate", cikisa:"To the farm gate ➜", sonraki:"Next stop ➜",
+        kodUst:"Farm gate", kodMetin:"Enter the four digits in stop order to open the padlock",
+        kazandin:"You escaped the farm!", sonUstK:"The sun is up, you are free", sonUstY:"The gate stayed locked",
+      },
+    },
+  },
+};
+const TEMA_AD = TEMALAR[V.tema] ? V.tema : "okul";
+const TEMA = TEMALAR[TEMA_AD];
+const T = Object.assign({}, DIL === "en" ? EN : TR, TEMA.metin[DIL]);
 document.documentElement.lang = DIL;
-
-// Nesne kutuları resimlere göre ölçüldü (yüzde, 3:2 sahne)
-const SAHNE = [
-  {bg:"assets/oda1.webp", n:[{x:10,y:13,w:23,h:64,ses:"nesne_ahsap"},{x:67,y:9,w:28,h:71,ses:"nesne_ahsap"}]},
-  {bg:"assets/oda2.webp", n:[{x:6,y:4,w:29,h:76,ses:"nesne_ahsap"},{x:65,y:46,w:31,h:34,ses:"nesne_ahsap"}]},
-  {bg:"assets/oda3.webp", n:[{x:3,y:20,w:35,h:54,ses:"nesne_tekno"},{x:70,y:6,w:28,h:73,ses:"nesne_tekno"}]},
-  {bg:"assets/oda4.webp", n:[{x:6,y:28,w:21,h:42,ses:"nesne_kasa"},{x:74,y:4,w:19,h:85,ses:"nesne_ahsap"}]},
-];
-const CIKIS = {bg:"assets/cikis.webp"}, KURTULUS = {bg:"assets/kurtulus.webp"};
+const SAHNE = TEMA.sahne;
+const CIKIS = {bg:TEMA.cikis}, KURTULUS = {bg:TEMA.kurtulus};
 
 const ORNEK = {
   baslik: DIL === "en" ? "Light and Matter" : "Işık ve Madde",
@@ -338,20 +393,41 @@ function gurultu(t0, dur, f1, f2, vol=.2){
 }
 // Mixkit ses efektleri (Mixkit Sound Effects Free License), assets/ses/. Dosya gelmezse sentez yedeği çalar.
 const DOSYALAR = ["nesne_ahsap","nesne_kasa","nesne_tekno","dogru","anahtar","yanlis","kilit","tus","kod_yanlis","kod_dogru",
-  "buyuk_kapi","kazan","kaybet","gecis","ambiyans","tiktak"];
-const TAMPON = {}; let yuklendi = false, ambiyansKaynak = null, tiktakKaynak = null;
+  "buyuk_kapi","kazan","kaybet","gecis","tiktak", ...new Set([...TEMA.amb, TEMA.ambCikis, ...TEMA.sesler])];
+const TAMPON = {}; let yuklendi = false, ambiyans = null, istenenAmb = TEMA.amb[0], tiktakKaynak = null, anlikZaman = null;
 function sesleriYukle(){
   if (yuklendi || !ac) return; yuklendi = true;
-  DOSYALAR.forEach(ad => fetch(`assets/ses/${ad}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject())
-    .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(buf => { TAMPON[ad] = buf; if (ad === "ambiyans") ambiyansBaslat(); }).catch(() => {}));
+  // ilk odanın ambiyansı önce gelsin
+  const sira = [istenenAmb, ...DOSYALAR.filter(d => d !== istenenAmb)];
+  sira.forEach(ad => fetch(`assets/ses/${ad}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+    .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).then(buf => { TAMPON[ad] = buf; if (ad === istenenAmb) ambiyansCal(ad); }).catch(() => {}));
 }
 function cal(ad, vol=1, dongu=false){
   if (!ac || !sesAcik || !TAMPON[ad]) return null;
   const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = TAMPON[ad]; s.loop = dongu; g.gain.value = vol;
   s.connect(g).connect(ac.destination); s.start(); s._g = g; return s;
 }
-function ambiyansBaslat(){ if (ambiyansKaynak || !sesAcik || !TAMPON.ambiyans) return; ambiyansKaynak = cal("ambiyans", .35, true); }
-function ambiyansDur(){ if (ambiyansKaynak){ try { ambiyansKaynak.stop(); } catch(e) {} ambiyansKaynak = null; } }
+// Ambiyans odadan odaya 1,2 sn'lik çapraz geçişle değişir
+function ambiyansCal(ad){
+  if (ad) istenenAmb = ad;
+  if (!ac || !sesAcik) return;
+  if (ambiyans && ambiyans.ad === istenenAmb) return;
+  ambiyansDur(1.2);
+  const s = cal(istenenAmb, 0, true); if (!s) return;
+  s._g.gain.setValueAtTime(0, ac.currentTime); s._g.gain.linearRampToValueAtTime(.4, ac.currentTime + 1.2);
+  ambiyans = {ad:istenenAmb, s};
+}
+function ambiyansBaslat(){ ambiyansCal(); }
+function ambiyansDur(sure=.4){
+  if (!ambiyans) return; const {s} = ambiyans; ambiyans = null;
+  try { const t = ac.currentTime; s._g.gain.cancelScheduledValues(t); s._g.gain.setValueAtTime(s._g.gain.value, t); s._g.gain.linearRampToValueAtTime(0, t + sure); s.stop(t + sure + .05); } catch(e) {}
+}
+// Odaya özgü ara sesler (ahırda inek böğürmesi gibi), 9-18 sn arayla
+function anlikAyarla(ad){
+  clearTimeout(anlikZaman); if (!ad) return;
+  const kur = () => { anlikZaman = setTimeout(() => { if (!durum || durum.bitti) return; cal(ad, .45); kur(); }, 9000 + Math.random()*9000); };
+  kur();
+}
 function tiktak(ac_){ if (ac_ && !tiktakKaynak) tiktakKaynak = cal("tiktak", .45, true); if (!ac_ && tiktakKaynak){ try { tiktakKaynak.stop(); } catch(e) {} tiktakKaynak = null; } }
 const SENTEZ = {
   tik(){ ton(880,0,.06,"triangle",.12); },
@@ -374,7 +450,7 @@ const SES = {
   kodYanlis(){ cal("kod_yanlis", .8) || SENTEZ.yanlis(); },
   kodDogru(){ cal("kod_dogru", .9); },
   buyukKapi(){ cal("buyuk_kapi", 1) || SENTEZ.gicirti(); },
-  kazan(){ cal("kazan", .9) || SENTEZ.kazan(); },
+  kazan(){ cal("kazan", .9) || SENTEZ.kazan(); if (TEMA.kazanEk) setTimeout(() => cal(TEMA.kazanEk, .8), 900); },
   kaybet(){ cal("kaybet", .9) || SENTEZ.kaybet(); },
 };
 
@@ -383,7 +459,21 @@ const cv = document.getElementById("parcacik"), cx = cv.getContext("2d");
 let P = [], W = 0, H = 0;
 function boyut(){ const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
 addEventListener("resize", boyut);
-function toz(){ for (let i = 0; i < 46; i++) P.push({k:"toz", x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.8+.5, vx:(Math.random()-.5)*.15, vy:-Math.random()*.18-.03, a:Math.random()*.5+.15, f:Math.random()*6}); }
+// Ortam parçacıkları: toz (okul), saman (ahır), ates (ateşböceği), kivilcim (ocak)
+const ORTAM = ["toz","saman","ates","kivilcim"];
+function ortamParca(mod){
+  P = P.filter(p => !ORTAM.includes(p.k));
+  const n = {toz:46, saman:38, ates:34, kivilcim:30}[mod] || 0;
+  for (let i = 0; i < n; i++){
+    const p = {k:mod, x:Math.random()*W, y:Math.random()*H, f:Math.random()*6, a:Math.random()*.5+.2};
+    if (mod === "toz"){ Object.assign(p, {r:Math.random()*1.8+.5, vx:(Math.random()-.5)*.15, vy:-Math.random()*.18-.03}); }
+    if (mod === "saman"){ Object.assign(p, {r:Math.random()*3+2, vx:Math.random()*.25+.05, vy:Math.random()*.25+.08, rot:Math.random()*6, vr:(Math.random()-.5)*.02}); }
+    if (mod === "ates"){ Object.assign(p, {r:Math.random()*1.6+1.4, vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4, y:H*(.25+Math.random()*.7)}); }
+    if (mod === "kivilcim"){ Object.assign(p, {r:Math.random()*1.4+.6, x:W*(.1+Math.random()*.25), y:H*(.45+Math.random()*.4), vx:(Math.random()-.5)*.3, vy:-Math.random()*.6-.25}); }
+    P.push(p);
+  }
+}
+function toz(){ ortamParca("toz"); }
 function patlat(x, y, n=60, renkler=["#ffe3a1","#ffc24d","#fff","#4ef0a8"]){
   for (let i = 0; i < n; i++){ const a = Math.random()*Math.PI*2, h = Math.random()*6+2;
     P.push({k:"kiv", x, y, vx:Math.cos(a)*h, vy:Math.sin(a)*h-2, r:Math.random()*2.6+1, a:1, c:renkler[i%renkler.length]}); }
@@ -395,6 +485,14 @@ function konfeti(){ const r = ["#ffd27a","#4ef0a8","#ff7aa8","#7ab8ff","#fff"];
   P = P.filter(p => {
     if (p.k === "toz"){ p.x += p.vx + Math.sin(t/1800+p.f)*.12; p.y += p.vy; if (p.y < -5){ p.y = H+5; p.x = Math.random()*W; }
       cx.globalAlpha = p.a*(.6+.4*Math.sin(t/700+p.f)); cx.fillStyle = "#ffe8b8"; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); return true; }
+    if (p.k === "saman"){ p.x += p.vx + Math.sin(t/900+p.f)*.25; p.y += p.vy; p.rot += p.vr; if (p.y > H+8){ p.y = -8; p.x = Math.random()*W; } if (p.x > W+8) p.x = -8;
+      cx.globalAlpha = p.a+.2; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle = "#f2c766"; cx.fillRect(-p.r,-.6,p.r*2,1.2); cx.restore(); return true; }
+    if (p.k === "ates"){ p.vx += (Math.random()-.5)*.05; p.vy += (Math.random()-.5)*.05; p.vx = Math.max(-.5,Math.min(.5,p.vx)); p.vy = Math.max(-.5,Math.min(.5,p.vy));
+      p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < H*.2 || p.y > H) p.vy *= -1;
+      const parla = Math.max(0, Math.sin(t/(500+p.f*90)+p.f*3)); cx.globalAlpha = .15 + .85*parla;
+      cx.fillStyle = "#d9ff6a"; cx.shadowColor = "#c8ff3a"; cx.shadowBlur = 14; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); cx.shadowBlur = 0; return true; }
+    if (p.k === "kivilcim"){ p.x += p.vx + Math.sin(t/300+p.f)*.2; p.y += p.vy; p.a -= .004; if (p.a <= 0 || p.y < H*.1){ p.x = W*(.1+Math.random()*.25); p.y = H*(.55+Math.random()*.3); p.a = Math.random()*.5+.4; }
+      cx.globalAlpha = Math.max(0,p.a); cx.fillStyle = "#ffb347"; cx.shadowColor = "#ff8a1f"; cx.shadowBlur = 10; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); cx.shadowBlur = 0; return true; }
     if (p.k === "kiv"){ p.x += p.vx; p.y += p.vy; p.vy += .16; p.vx *= .98; p.a -= .016;
       cx.globalAlpha = Math.max(0,p.a); cx.fillStyle = p.c; cx.shadowColor = p.c; cx.shadowBlur = 8; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); cx.shadowBlur = 0; return p.a > 0; }
     p.x += p.vx; p.y += p.vy; p.rot += p.vr; cx.globalAlpha = 1; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle = p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
@@ -460,6 +558,7 @@ function nesneleriCiz(){
 async function odaGir(){
   const s = SAHNE[durum.oda], ad = T.odalar[durum.oda];
   arkaPlan(s.bg); oda.style.transform = ""; oda.classList.remove("yakin"); $("karanlik").classList.remove("acik");
+  ambiyansCal(TEMA.amb[durum.oda]); ortamParca(TEMA.parca[durum.oda]); anlikAyarla(TEMA.anlik[durum.oda]);
   durum.kilit = [false,false]; nesneleriCiz(); perde(null);
   $("baslikKucuk").innerHTML = `${esc(OYUN.baslik)}<span id="odaAdi">${T.oda} ${durum.oda+1}/4 · ${esc(ad.ad)}</span>`;
   const bant = $("bant"); bant.innerHTML = `${esc(ad.soru)}<small>${durum.sinif ? T.sinifSec : T.ipucuSec}</small>`;
@@ -545,6 +644,7 @@ async function sonrakiOda(){
 async function cikisGir(){
   arkaPlan(CIKIS.bg); oda.style.transformOrigin = "50% 55%"; oda.style.transform = ""; oda.classList.remove("yakin");
   $("nesneler").innerHTML = ""; $("karanlik").classList.remove("acik");
+  ambiyansCal(TEMA.ambCikis); ortamParca(TEMA.parcaCikis); anlikAyarla(null);
   $("baslikKucuk").innerHTML = `${esc(OYUN.baslik)}<span id="odaAdi">${esc(T.cikisAd)}</span>`;
   $("bant").classList.remove("goster");
   await bekle(900);
@@ -576,11 +676,11 @@ addEventListener("keydown", e => {
 async function bitir(kazandi){
   if (durum.bitti) return; durum.bitti = true; clearInterval(sayac);
   if (kazandi){
-    ambiyansDur(); SES.buyukKapi(); oda.style.transform = "scale(2.6)"; perde(null); await bekle(700); flas(); await bekle(150);
+    ambiyansDur(1.5); anlikAyarla(null); SES.buyukKapi(); oda.style.transform = "scale(2.6)"; perde(null); await bekle(700); flas(); await bekle(150);
     arkaPlan(KURTULUS.bg); oda.style.transition = "none"; oda.style.transform = "scale(1.25)"; void oda.offsetWidth;
     oda.style.transition = ""; oda.style.transform = ""; $("karanlik").classList.add("acik");
     SES.kazan(); konfeti(); setTimeout(konfeti, 900);
-  } else { SES.kaybet(); sars(); }
+  } else { SES.kaybet(); sars(); anlikAyarla(null); }
   tiktak(false);
   const gecen = Math.round((Date.now() - durum.baslangic)/1000);
   yaz($("sonUst"), kazandi ? T.sonUstK : T.sonUstY);
@@ -596,8 +696,9 @@ async function bitir(kazandi){
 /* ---------- Başlangıç ---------- */
 function girisGoster(){
   arkaPlan(SAHNE[0].bg); oda.style.transform = ""; oda.classList.remove("yakin"); $("nesneler").innerHTML = ""; $("bant").classList.remove("goster");
+  istenenAmb = TEMA.amb[0]; ortamParca(TEMA.parca[0]);
   $("baslikKucuk").innerHTML = esc(T.ust);
-  yaz($("gUst"), "🔐 " + T.ust); yaz($("gBaslik"), OYUN.baslik); yaz($("gHikaye"), OYUN.hikaye);
+  yaz($("gUst"), TEMA.ikon + " " + T.ust); yaz($("gBaslik"), OYUN.baslik); yaz($("gHikaye"), OYUN.hikaye);
   $("gYol").innerHTML = T.yol.map(y => `<span>${y}</span>`).join("");
   yaz($("oynaTek"), T.oyna); yaz($("oynaSinif"), T.sinif);
   perde("girisPerde");
@@ -608,12 +709,12 @@ async function basla(sinif){
 }
 $("oynaTek").onclick = () => basla(false);
 $("oynaSinif").onclick = () => basla(true);
-$("tekrar").onclick = () => { SES.tik(); oda.style.transformOrigin = "50% 50%"; P = P.filter(p => p.k === "toz"); tiktak(false); iris(async () => { sifirla(); girisGoster(); ambiyansBaslat(); }); };
+$("tekrar").onclick = () => { SES.tik(); oda.style.transformOrigin = "50% 50%"; P = P.filter(p => ORTAM.includes(p.k)); tiktak(false); iris(async () => { sifirla(); girisGoster(); ambiyansCal(TEMA.amb[0]); }); };
 $("ses").onclick = () => { sesAcik = !sesAcik; yaz($("ses"), sesAcik ? "🔊" : "🔇"); if (sesAcik){ sesBaslat(); } else { ambiyansDur(); tiktak(false); } };
 
-requestAnimationFrame(() => { boyut(); toz(); });
+requestAnimationFrame(() => { boyut(); ortamParca(TEMA.parca[0]); });
 sifirla(); girisGoster();
-window.__kacis = {OYUN, get durum(){ return durum; }, SAHNE};
+window.__kacis = {OYUN, get durum(){ return durum; }, SAHNE, TEMA_AD};
 })();
 </script>
 </body>
