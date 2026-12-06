@@ -385,6 +385,51 @@ const TEMALAR = {
       },
     },
   },
+  // Mutfak: tam ekran; görseller 22-78% bandında. Sıcak noktalar görsel ölçülerek girildi.
+  mutfak: {
+    ikon:"🍳", tamEkran:true, cikis:"assets/mutfak/cikis.webp", kurtulus:"assets/mutfak/kurtulus.webp",
+    sahne:[
+      {bg:"assets/mutfak/oda1.webp", n:[{x:19,y:28,w:16,h:46,ses:"mutfak/buzdolabi"},{x:66,y:42,w:23,h:32,ses:"mutfak/firin"}]},
+      {bg:"assets/mutfak/oda2.webp", n:[{x:13,y:24,w:29,h:47,ses:"mutfak/baharat"},{x:50,y:40,w:33,h:31,ses:"mutfak/fici"}]},
+      {bg:"assets/mutfak/oda3.webp", n:[{x:19,y:26,w:22,h:37,ses:"mutfak/pasta"},{x:71,y:29,w:27,h:48,ses:"mutfak/kurabiye"}]},
+      {bg:"assets/mutfak/oda4.webp", n:[{x:16,y:45,w:18,h:25,ses:"mutfak/servis"},{x:66,y:29,w:17,h:39,ses:"mutfak/vitrin"}]},
+    ],
+    amb:["mutfak/amb1","mutfak/amb2","mutfak/amb3","mutfak/amb4"], ambCikis:"mutfak/amb_cikis",
+    parca:["buhar","un","toz","toz"], parcaCikis:"toz",
+    anlik:["mutfak/tost",null,"mutfak/mikser",null], kazanEk:"mutfak/zil",
+    sesler:["mutfak/buzdolabi","mutfak/firin","mutfak/baharat","mutfak/fici","mutfak/pasta","mutfak/kurabiye","mutfak/servis","mutfak/vitrin","mutfak/tost","mutfak/mikser","mutfak/zil",
+      "mutfak/amb1","mutfak/amb2","mutfak/amb3","mutfak/amb4","mutfak/amb_cikis"],
+    metin:{
+      tr:{
+        ust:"Mutfakta Kaçış", oda:"Köşe", soruUst:(o,n)=>`${o}. köşe · ${n}`,
+        hikaye:"Gece yarısı Aşçı Nine'nin sihirli mutfağında kilitli kaldın! Arka kapının şifresi tarif defterinden dört köşeye dağılmış. Her köşede iki yol var: birini seç, sorusunu çöz, rakamı topla ve kahvaltı hazır olmadan bahçeye çık!",
+        yol:["1 · Mutfak","2 · Kiler","3 · Tatlı Köşesi","4 · Yemek Odası","🌅 Arka Kapı"],
+        odalar:[
+          {ad:"Mutfak", soru:"Buzdolabı mı, fırın mı?", n:["🧊 Buzdolabı","🔥 Fırın"]},
+          {ad:"Kiler", soru:"Baharat rafı mı, un çuvalları mı?", n:["🌶️ Baharat Rafı","🌾 Un Çuvalları"]},
+          {ad:"Tatlı Köşesi", soru:"Pasta mı, kurabiye kavanozu mu?", n:["🍰 Pasta","🍪 Kurabiye Kavanozu"]},
+          {ad:"Yemek Odası", soru:"Servis arabası mı, vitrinli dolap mı?", n:["🛎️ Servis Arabası","🍽️ Vitrinli Dolap"]},
+        ],
+        cikisAd:"Arka Kapı", cikisa:"Arka kapıya ➜", sonraki:"Sonraki köşeye ➜",
+        kodUst:"Arka kapı", kodMetin:"Şifreli kilidi açmak için dört rakamı köşe sırasıyla gir",
+        kazandin:"Mutfaktan kaçtın!", sonUstK:"Bahçede kahvaltı seni bekliyor", sonUstY:"Arka kapı kilitli kaldı",
+      },
+      en:{
+        ust:"Kitchen Escape", oda:"Corner", soruUst:(o,n)=>`Corner ${o} · ${n}`,
+        hikaye:"At midnight you got locked in Grandma Chef's magical kitchen! The back door code is scattered from her recipe book across four corners. Each corner has two paths: pick one, solve its question, collect the digit and reach the garden before breakfast!",
+        yol:["1 · Kitchen","2 · Pantry","3 · Baking Corner","4 · Dining Room","🌅 Back Door"],
+        odalar:[
+          {ad:"Kitchen", soru:"The fridge or the oven?", n:["🧊 Fridge","🔥 Oven"]},
+          {ad:"Pantry", soru:"The spice rack or the flour sacks?", n:["🌶️ Spice Rack","🌾 Flour Sacks"]},
+          {ad:"Baking Corner", soru:"The cake or the cookie jar?", n:["🍰 Cake","🍪 Cookie Jar"]},
+          {ad:"Dining Room", soru:"The serving trolley or the china cabinet?", n:["🛎️ Serving Trolley","🍽️ China Cabinet"]},
+        ],
+        cikisAd:"Back Door", cikisa:"To the back door ➜", sonraki:"Next corner ➜",
+        kodUst:"Back door", kodMetin:"Enter the four digits in corner order to open the combination lock",
+        kazandin:"You escaped the kitchen!", sonUstK:"Breakfast is waiting in the garden", sonUstY:"The back door stayed locked",
+      },
+    },
+  },
 };
 const TEMA_AD = TEMALAR[V.tema] ? V.tema : "okul";
 const TEMA = TEMALAR[TEMA_AD];
@@ -510,10 +555,10 @@ let P = [], W = 0, H = 0;
 function boyut(){ const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
 addEventListener("resize", boyut);
 // Ortam parçacıkları: toz (okul), saman (ahır), ates (ateşböceği), kivilcim (ocak)
-const ORTAM = ["toz","saman","ates","kivilcim","yildiz","damla","enerji"];
+const ORTAM = ["toz","saman","ates","kivilcim","yildiz","damla","enerji","buhar","un"];
 function ortamParca(mod){
   P = P.filter(p => !ORTAM.includes(p.k));
-  const n = {toz:46, saman:38, ates:34, kivilcim:30, yildiz:60, damla:26, enerji:34}[mod] || 0;
+  const n = {toz:46, saman:38, ates:34, kivilcim:30, yildiz:60, damla:26, enerji:34, buhar:22, un:50}[mod] || 0;
   for (let i = 0; i < n; i++){
     const p = {k:mod, x:Math.random()*W, y:Math.random()*H, f:Math.random()*6, a:Math.random()*.5+.2};
     if (mod === "toz"){ Object.assign(p, {r:Math.random()*1.8+.5, vx:(Math.random()-.5)*.15, vy:-Math.random()*.18-.03}); }
@@ -522,6 +567,8 @@ function ortamParca(mod){
     if (mod === "kivilcim"){ Object.assign(p, {r:Math.random()*1.4+.6, x:W*(.1+Math.random()*.25), y:H*(.45+Math.random()*.4), vx:(Math.random()-.5)*.3, vy:-Math.random()*.6-.25}); }
     if (mod === "yildiz"){ Object.assign(p, {r:Math.random()*1.5+.4, vx:Math.random()*.12+.02, vy:(Math.random()-.5)*.05, c:Math.random() < .7 ? "#cfefff" : "#ffd59a"}); }
     if (mod === "damla"){ Object.assign(p, {r:Math.random()*2.6+1.2, vx:(Math.random()-.5)*.12, vy:(Math.random()-.5)*.12}); }
+    if (mod === "buhar"){ Object.assign(p, {r:Math.random()*14+10, x:W*(.68+Math.random()*.12), y:H*(.3+Math.random()*.25), vx:(Math.random()-.5)*.2, vy:-Math.random()*.35-.15, a:Math.random()*.12+.04}); }
+    if (mod === "un"){ Object.assign(p, {r:Math.random()*1.6+.5, vx:(Math.random()-.5)*.12, vy:Math.random()*.08+.02}); }
     if (mod === "enerji"){ Object.assign(p, {r:Math.random()*1.5+.6, x:W*(.17+Math.random()*.16), y:H*(.35+Math.random()*.4), vx:(Math.random()-.5)*.25, vy:-Math.random()*.5-.2}); }
     P.push(p);
   }
@@ -551,6 +598,11 @@ function konfeti(){ const r = ["#ffd27a","#4ef0a8","#ff7aa8","#7ab8ff","#fff"];
     if (p.k === "damla"){ p.x += p.vx + Math.sin(t/2000+p.f)*.1; p.y += p.vy + Math.cos(t/2300+p.f)*.1; if (p.x < -6) p.x = W+6; if (p.x > W+6) p.x = -6; if (p.y < -6) p.y = H+6; if (p.y > H+6) p.y = -6;
       cx.globalAlpha = .35; cx.strokeStyle = "#bdf3ff"; cx.lineWidth = 1; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.stroke();
       cx.globalAlpha = .6; cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(p.x-p.r*.35,p.y-p.r*.35,p.r*.25,0,7); cx.fill(); return true; }
+    if (p.k === "buhar"){ p.x += p.vx + Math.sin(t/1200+p.f)*.3; p.y += p.vy; p.r += .05; p.a -= .0006; if (p.a <= 0 || p.y < H*.05){ p.x = W*(.68+Math.random()*.12); p.y = H*(.45+Math.random()*.1); p.r = Math.random()*10+8; p.a = Math.random()*.12+.05; }
+      const g = cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r); g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(1,"rgba(255,255,255,0)");
+      cx.globalAlpha = Math.max(0,p.a); cx.fillStyle = g; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); return true; }
+    if (p.k === "un"){ p.x += p.vx + Math.sin(t/1500+p.f)*.15; p.y += p.vy; if (p.y > H+5){ p.y = -5; p.x = Math.random()*W; }
+      cx.globalAlpha = p.a*(.5+.5*Math.sin(t/800+p.f)); cx.fillStyle = "#fffaf0"; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); return true; }
     if (p.k === "enerji"){ p.x += p.vx + Math.sin(t/260+p.f)*.25; p.y += p.vy; p.a -= .003; if (p.a <= 0 || p.y < H*.15){ p.x = W*(.17+Math.random()*.16); p.y = H*(.6+Math.random()*.2); p.a = Math.random()*.5+.4; }
       cx.globalAlpha = Math.max(0,p.a); cx.fillStyle = "#8ff4ff"; cx.shadowColor = "#3fd8ff"; cx.shadowBlur = 10; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); cx.shadowBlur = 0; return true; }
     if (p.k === "kiv"){ p.x += p.vx; p.y += p.vy; p.vy += .16; p.vx *= .98; p.a -= .016;
