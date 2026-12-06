@@ -239,7 +239,8 @@ body.sinif #sure{display:none}
 <script>
 (() => {
 "use strict";
-const V = window.OYUN_VERISI || {};
+// AI verisi yoksa (doğrudan link) ?tema=uzay gibi bir adresle örnek sorularla tema önizlenir.
+const V = window.OYUN_VERISI || (() => { try { const t = new URLSearchParams(location.search).get("tema"); return t ? {tema:t} : {}; } catch(e){ return {}; } })();
 const DIL = V.dil === "en" ? "en" : "tr";
 const TR = {
   ust:"Kaçış Odası", oyna:"🔦 Oyunu Başlat", sinif:"👩‍🏫 Sınıfla Oyna",
