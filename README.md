@@ -9,6 +9,8 @@ Genially tarzı 2D kaçış oyunu. 4 oda; her odada iki nesne, iki yol. Seçilen
   - `ciftlik`: 1 ahır kapısı/saman, 2 kuyu/kümes, 3 korkuluk/traktör, 4 ocak/kiler; gün batımından şafağa, odaya göre ambiyans ve parçacık (saman, ateşböceği, kıvılcım)
   - `uzay`: tam ekran (`tamEkran:true`, yanlarda boşluk yok); 1 kontrol paneli/robot, 2 sera/cryo dolabı, 3 giysi dolabı/keşif aracı, 4 reaktör/ana bilgisayar, kaçış kapsülü; yıldız, su damlası ve enerji parçacıkları. Görseller üst/alt %20 kırpılacak şekilde çizildi
   - `mutfak`: tam ekran; 1 buzdolabı/fırın, 2 baharat rafı/un çuvalları, 3 pasta/kurabiye kavanozu, 4 servis arabası/vitrinli dolap, arka kapı → bahçede kahvaltı; buhar ve un tozu parçacıkları
+  - `fener` (Fırtınalı Fener): tam ekran + hava efektleri; 1 kayık/gemici sandığı, 2 şömine/harita masası, 3 dürbün/can simidi dolabı, 4 dev mercek/telsiz, fener lambası → gökkuşağı
+- Efekt sistemi: tema bloğunda `efekt:[{fx:["yagmur","ruzgar","simsek"], pencere:{x,y,w,h}, gok:{x,y,w,h}, isik:[{x,y,r,c,tip:"alev"|"parilti"|"huzme"}]}]` oda başına; `efektCikis`, `efektKurtulus`, `gok:[gök gürültüsü sesleri]`. Konumlar görselde % olarak
 - Yeni tema: `assets/<tema>/` altına 6 görsel, `assets/ses/<tema>/` altına sesler, `TEMALAR` içine bir blok
 - Tam ekran tema: görselleri önemli nesneler %22-78 yükseklik bandında kalacak şekilde üret; motor sahneyi "cover" olarak yerleştirir, yanlardan en çok ~%5 kırpar
 - AI yalnızca ince HTML üretir: `<script type="application/json" id="oyun">{...}</script><script src="https://talent14-edu.github.io/kacis-odasi/boot.js"></script>`

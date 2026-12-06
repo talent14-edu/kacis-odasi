@@ -48,6 +48,9 @@ body.tam .sars{animation:sarsTam .45s}
 #karanlik.acik{opacity:.25}
 #vinyet{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 calc(14*var(--u)) rgba(0,0,0,.75)}
 #parcacik{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Şimşek: oda bir an aydınlanır, el feneri karanlığı açılır */
+#sahne.simsek #oda:not(.yakin){filter:brightness(1.75) contrast(1.08) saturate(.75);transition:filter .05s}
+#sahne.simsek #karanlik{opacity:.15;transition:opacity .05s}
 #flas{position:absolute;inset:0;pointer-events:none;background:#fff;opacity:0}
 #flas.git{animation:flas .9s ease-out}
 @keyframes flas{0%{opacity:.85}100%{opacity:0}}
@@ -431,6 +434,60 @@ const TEMALAR = {
       },
     },
   },
+  // Fırtınalı Fener: tam ekran + hava efektleri (yağmur, rüzgâr, şimşek, alev, ışık). Konumlar görsel ölçülerek girildi.
+  fener: {
+    ikon:"⛈️", tamEkran:true, cikis:"assets/fener/cikis.webp", kurtulus:"assets/fener/kurtulus.webp",
+    sahne:[
+      {bg:"assets/fener/oda1.webp", n:[{x:6,y:43,w:47,h:27,ses:"fener/kayik"},{x:61,y:46,w:36,h:26,ses:"fener/sandik"}]},
+      {bg:"assets/fener/oda2.webp", n:[{x:19,y:30,w:23,h:36,ses:"fener/somine"},{x:55,y:42,w:28,h:27,ses:"fener/harita"}]},
+      {bg:"assets/fener/oda3.webp", n:[{x:16,y:33,w:18,h:42,ses:"fener/durbun"},{x:68,y:28,w:21,h:42,ses:"fener/dolap"}]},
+      {bg:"assets/fener/oda4.webp", n:[{x:14,y:29,w:20,h:47,ses:"fener/cam"},{x:59,y:46,w:31,h:30,ses:"fener/telsiz"}]},
+    ],
+    amb:["fener/amb1","fener/amb2","fener/amb3","fener/amb4"], ambCikis:"fener/amb_cikis",
+    parca:["","kivilcim","","toz"], parcaCikis:"",
+    efekt:[
+      {fx:["yagmur","ruzgar","simsek"], pencere:{x:18,y:14,w:76,h:44}, gok:{x:22,y:18,w:45,h:14}, isik:[{x:13,y:28,r:9,tip:"alev"}]},
+      {fx:["yagmur","simsek"], pencere:{x:46,y:28,w:15,h:22}, isik:[{x:31,y:52,r:16,tip:"alev"},{x:77.5,y:47,r:6,tip:"alev",c:"rgba(255,190,100,.45)"},{x:25.5,y:35,r:4,tip:"alev",c:"rgba(255,190,100,.35)"}]},
+      {fx:["yagmur","ruzgar","simsek"], gok:{x:5,y:18,w:55,h:20}, isik:[{x:91,y:43,r:8,tip:"alev",c:"rgba(255,200,110,.45)"}]},
+      {fx:["yagmur","simsek"], pencere:{x:2,y:20,w:96,h:40}, gok:{x:38,y:22,w:24,h:14}, isik:[{x:70,y:51,r:4,tip:"parilti",c:"rgba(120,255,170,.35)"},{x:24,y:47,r:11,tip:"parilti",c:"rgba(150,230,255,.22)"}]},
+    ],
+    efektCikis:{fx:["yagmur","simsek"], pencere:{x:2,y:22,w:96,h:35}, gok:{x:30,y:24,w:40,h:12}, isik:[{x:8,y:34,r:6,tip:"alev",c:"rgba(255,200,110,.45)"},{x:92,y:34,r:6,tip:"alev",c:"rgba(255,200,110,.45)"},{x:50,y:52,r:10,tip:"parilti",c:"rgba(255,220,120,.3)"}]},
+    efektKurtulus:{isik:[{x:20,y:43,r:7,tip:"parilti",c:"rgba(255,230,150,.5)"},{x:44,y:63,r:20,tip:"parilti",c:"rgba(255,200,120,.3)"}]},
+    gok:["fener/gok1","fener/gok2"],
+    anlik:[null,null,null,"fener/telsiz"], kazanEk:"fener/dalga",
+    sesler:["fener/kayik","fener/sandik","fener/somine","fener/harita","fener/durbun","fener/dolap","fener/cam","fener/telsiz","fener/gok1","fener/gok2","fener/dalga",
+      "fener/amb1","fener/amb2","fener/amb3","fener/amb4","fener/amb_cikis"],
+    metin:{
+      tr:{
+        ust:"Fırtınalı Fener", oda:"Kat", soruUst:(o,n)=>`${o}. kat · ${n}`,
+        hikaye:"Fırtına koptu, fenerin lambası söndü ve uzaktaki bir gemi kayalara yaklaşıyor! Fener bekçisi lambanın şifresini dört kata saklamış. Her katta iki yol var: birini seç, sorusunu çöz, rakamı topla ve feneri yakıp gemiyi kurtar!",
+        yol:["1 · Kayıkhane","2 · Bekçi Odası","3 · Gözlem Balkonu","4 · Lamba Odası","💡 Fener Lambası"],
+        odalar:[
+          {ad:"Kayıkhane", soru:"Eski kayık mı, gemici sandığı mı?", n:["🛶 Eski Kayık","🧰 Gemici Sandığı"]},
+          {ad:"Bekçi Odası", soru:"Şömine mi, harita masası mı?", n:["🔥 Şömine","🗺️ Harita Masası"]},
+          {ad:"Gözlem Balkonu", soru:"Dürbün mü, can simidi dolabı mı?", n:["🔭 Dürbün","🛟 Can Simidi Dolabı"]},
+          {ad:"Lamba Odası", soru:"Dev mercek mi, eski telsiz mi?", n:["💎 Dev Mercek","📻 Eski Telsiz"]},
+        ],
+        cikisAd:"Fener Lambası", cikisa:"Fener lambasına ➜", sonraki:"Bir üst kata ➜",
+        kodUst:"Fener lambası", kodMetin:"Lambayı yakmak için dört rakamı kat sırasıyla gir",
+        kazandin:"Feneri yaktın, gemi kurtuldu!", sonUstK:"Fırtına dindi, gökkuşağı çıktı", sonUstY:"Fener karanlık kaldı",
+      },
+      en:{
+        ust:"Stormy Lighthouse", oda:"Floor", soruUst:(o,n)=>`Floor ${o} · ${n}`,
+        hikaye:"A storm broke out, the lighthouse lamp went dark and a ship is drifting toward the rocks! The keeper hid the lamp code across four floors. Each floor has two paths: pick one, solve its question, collect the digit, light the lamp and save the ship!",
+        yol:["1 · Boathouse","2 · Keeper's Room","3 · Gallery","4 · Lamp Room","💡 Lighthouse Lamp"],
+        odalar:[
+          {ad:"Boathouse", soru:"The old boat or the sea chest?", n:["🛶 Old Boat","🧰 Sea Chest"]},
+          {ad:"Keeper's Room", soru:"The fireplace or the map table?", n:["🔥 Fireplace","🗺️ Map Table"]},
+          {ad:"Gallery", soru:"The telescope or the lifebuoy cabinet?", n:["🔭 Telescope","🛟 Lifebuoy Cabinet"]},
+          {ad:"Lamp Room", soru:"The giant lens or the old radio?", n:["💎 Giant Lens","📻 Old Radio"]},
+        ],
+        cikisAd:"Lighthouse Lamp", cikisa:"To the lamp ➜", sonraki:"Up one floor ➜",
+        kodUst:"Lighthouse lamp", kodMetin:"Enter the four digits in floor order to light the lamp",
+        kazandin:"You lit the lamp, the ship is safe!", sonUstK:"The storm is over, a rainbow appears", sonUstY:"The lighthouse stayed dark",
+      },
+    },
+  },
 };
 const TEMA_AD = TEMALAR[V.tema] ? V.tema : "okul";
 const TEMA = TEMALAR[TEMA_AD];
@@ -575,6 +632,36 @@ function ortamParca(mod){
   }
 }
 function toz(){ ortamParca("toz"); }
+/* ---------- Hava ve ışık efektleri (tema.efekt[oda] = {fx:[...], pencere, gok, isik:[...]}) ----------
+   fx: yagmur, ruzgar, simsek. pencere: yağmurun/şimşeğin göründüğü bölge (görselde %), yoksa tüm ekran.
+   isik: {x,y,r,c,tip} görselde % konum; tip alev (titrek sıcak ışık), parilti (yumuşak nabız), huzme (dönen fener ışığı). */
+const EFK = ["yagmur","ruzgar","simsek","isik"], YAG = [];
+let IMG = {x:0, y:0, w:0, h:0}, EFKCFG = null;
+function imgOlc(){ const d = $("dunya1").getBoundingClientRect(), c = cv.getBoundingClientRect(); IMG = {x:d.left-c.left, y:d.top-c.top, w:d.width, h:d.height}; }
+const imx = v => IMG.x + IMG.w*v/100, imy = v => IMG.y + IMG.h*v/100;
+function bolge(){ const b = EFKCFG && EFKCFG.pencere; return b ? {x:imx(b.x), y:imy(b.y), w:IMG.w*b.w/100, h:IMG.h*b.h/100} : {x:0, y:0, w:W, h:H}; }
+function efektKur(cfg){
+  P = P.filter(p => !EFK.includes(p.k)); EFKCFG = cfg || null; sahne.classList.remove("simsek");
+  if (!cfg) return; imgOlc(); const fx = cfg.fx || [];
+  if (fx.includes("yagmur")) for (let i = 0; i < 190; i++) P.push({k:"yagmur", u:Math.random(), v:Math.random(), l:Math.random()*14+10, h:Math.random()*.5+.8, a:Math.random()*.25+.12});
+  if (fx.includes("ruzgar")) for (let i = 0; i < 18; i++) P.push({k:"ruzgar", x:Math.random()*W, y:Math.random()*H, l:Math.random()*160+80, v:Math.random()*5+6, a:Math.random()*.1+.05, f:Math.random()*6, s:Math.random() < .5});
+  if (fx.includes("simsek")) P.push({k:"simsek", sonraki:performance.now() + 2500 + Math.random()*3000, parla:0, cizgi:null});
+  (cfg.isik || []).forEach(i => P.push(Object.assign({k:"isik", f:Math.random()*6}, i)));
+}
+function simsekCak(p, t){
+  p.parla = 1; p.sonraki = t + 6500 + Math.random()*7000;
+  sahne.classList.add("simsek"); setTimeout(() => sahne.classList.remove("simsek"), 90);
+  setTimeout(() => { sahne.classList.add("simsek"); setTimeout(() => sahne.classList.remove("simsek"), 140); }, 210);
+  const g = EFKCFG && EFKCFG.gok;
+  if (g){ // zikzak yıldırım, gökyüzü bölgesinde
+    const x0 = imx(g.x + Math.random()*g.w), y0 = imy(g.y), y1 = imy(g.y + g.h); const nk = [[x0, y0]];
+    let x = x0, y = y0; while (y < y1){ y += (y1-y0)/8; x += (Math.random()-.5)*IMG.w*.04; nk.push([x, y]); }
+    const k = nk[3] || nk[1], kol = [[k[0], k[1]]]; let kx = k[0], ky = k[1]; // yan kol
+    for (let i = 0; i < 3; i++){ ky += (y1-y0)/9; kx += IMG.w*(.012 + Math.random()*.02)*(Math.random() < .5 ? -1 : 1); kol.push([kx, ky]); }
+    p.cizgi = [nk, kol];
+  } else p.cizgi = null;
+  const sesler = TEMA.gok || []; if (sesler.length) setTimeout(() => cal(sesler[Math.floor(Math.random()*sesler.length)], .5), 350 + Math.random()*700);
+}
 function patlat(x, y, n=60, renkler=["#ffe3a1","#ffc24d","#fff","#4ef0a8"]){
   for (let i = 0; i < n; i++){ const a = Math.random()*Math.PI*2, h = Math.random()*6+2;
     P.push({k:"kiv", x, y, vx:Math.cos(a)*h, vy:Math.sin(a)*h-2, r:Math.random()*2.6+1, a:1, c:renkler[i%renkler.length]}); }
@@ -582,7 +669,7 @@ function patlat(x, y, n=60, renkler=["#ffe3a1","#ffc24d","#fff","#4ef0a8"]){
 function konfeti(){ const r = ["#ffd27a","#4ef0a8","#ff7aa8","#7ab8ff","#fff"];
   for (let i = 0; i < 160; i++) P.push({k:"kon", x:Math.random()*W, y:-20-Math.random()*H*.6, vx:(Math.random()-.5)*2, vy:Math.random()*2+1.5, w:Math.random()*8+5, h:Math.random()*5+3, rot:Math.random()*6, vr:(Math.random()-.5)*.3, c:r[i%r.length], a:1}); }
 (function dongu(t){
-  cx.clearRect(0,0,W,H);
+  cx.clearRect(0,0,W,H); YAG.length = 0;
   P = P.filter(p => {
     if (p.k === "toz"){ p.x += p.vx + Math.sin(t/1800+p.f)*.12; p.y += p.vy; if (p.y < -5){ p.y = H+5; p.x = Math.random()*W; }
       cx.globalAlpha = p.a*(.6+.4*Math.sin(t/700+p.f)); cx.fillStyle = "#ffe8b8"; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); return true; }
@@ -606,11 +693,34 @@ function konfeti(){ const r = ["#ffd27a","#4ef0a8","#ff7aa8","#7ab8ff","#fff"];
       cx.globalAlpha = p.a*(.5+.5*Math.sin(t/800+p.f)); cx.fillStyle = "#fffaf0"; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); return true; }
     if (p.k === "enerji"){ p.x += p.vx + Math.sin(t/260+p.f)*.25; p.y += p.vy; p.a -= .003; if (p.a <= 0 || p.y < H*.15){ p.x = W*(.17+Math.random()*.16); p.y = H*(.6+Math.random()*.2); p.a = Math.random()*.5+.4; }
       cx.globalAlpha = Math.max(0,p.a); cx.fillStyle = "#8ff4ff"; cx.shadowColor = "#3fd8ff"; cx.shadowBlur = 10; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); cx.shadowBlur = 0; return true; }
+    if (p.k === "yagmur"){ p.v += .022*p.h; if (p.v > 1){ p.v = 0; p.u = Math.random(); } YAG.push(p); return true; }
+    if (p.k === "ruzgar"){ p.x -= p.v; if (p.x < -p.l){ p.x = W + Math.random()*200; p.y = Math.random()*H; }
+      const dy = Math.sin(t/600 + p.f)*12; cx.globalAlpha = p.a; cx.strokeStyle = "#e8f4ff"; cx.lineWidth = p.s ? 1.6 : 1;
+      cx.beginPath(); cx.moveTo(p.x, p.y); cx.quadraticCurveTo(p.x + p.l*.5, p.y + dy, p.x + p.l, p.y); cx.stroke();
+      if (p.s){ cx.globalAlpha = p.a*2; cx.fillStyle = "#e8f4ff"; cx.beginPath(); cx.arc(p.x - 6, p.y + dy*.3, 1.4, 0, 7); cx.fill(); } return true; }
+    if (p.k === "simsek"){ if (t > p.sonraki && durum && !durum.bitti) simsekCak(p, t);
+      if (p.parla > .01){ if (p.cizgi){ cx.save(); cx.lineJoin = "round"; cx.lineCap = "round";
+          [[10, "rgba(140,190,255,.35)", 0], [4, "#e9f2ff", 22], [1.6, "#ffffff", 0]].forEach(([lw, renk, blur]) => { // hale + gövde + çekirdek
+            cx.globalAlpha = p.parla; cx.strokeStyle = renk; cx.lineWidth = lw; cx.shadowColor = "#9fc8ff"; cx.shadowBlur = blur;
+            p.cizgi.forEach((c, j) => { cx.lineWidth = j ? lw*.55 : lw; cx.beginPath(); c.forEach(([x,y], i) => i ? cx.lineTo(x,y) : cx.moveTo(x,y)); cx.stroke(); }); });
+          cx.restore(); }
+        const b = bolge(); cx.globalAlpha = p.parla*.22; cx.fillStyle = "#dce9ff"; cx.fillRect(b.x, b.y, b.w, b.h); p.parla *= .92; }
+      return true; }
+    if (p.k === "isik"){ const x = imx(p.x), y = imy(p.y), r = IMG.w*p.r/100; cx.save(); cx.globalCompositeOperation = "lighter";
+      if (p.tip === "huzme"){ const aci = t/2600 + p.f, uz = IMG.w*1.1; cx.translate(x, y); cx.rotate(aci);
+        const g = cx.createLinearGradient(0,0,uz,0); g.addColorStop(0, p.c || "rgba(255,230,160,.55)"); g.addColorStop(1, "rgba(255,230,160,0)");
+        cx.fillStyle = g; cx.beginPath(); cx.moveTo(0,0); cx.lineTo(uz, -uz*.09); cx.lineTo(uz, uz*.09); cx.closePath(); cx.fill(); cx.restore(); return true; }
+      const tit = p.tip === "alev" ? .55 + .25*Math.sin(t/90 + p.f) + .2*Math.sin(t/37 + p.f*2) : .7 + .3*Math.sin(t/900 + p.f);
+      const g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, p.c || "rgba(255,170,80,.5)"); g.addColorStop(1, "rgba(255,140,60,0)");
+      cx.globalAlpha = Math.max(0, Math.min(1, tit)); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill(); cx.restore(); return true; }
     if (p.k === "kiv"){ p.x += p.vx; p.y += p.vy; p.vy += .16; p.vx *= .98; p.a -= .016;
       cx.globalAlpha = Math.max(0,p.a); cx.fillStyle = p.c; cx.shadowColor = p.c; cx.shadowBlur = 8; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); cx.shadowBlur = 0; return p.a > 0; }
     p.x += p.vx; p.y += p.vy; p.rot += p.vr; cx.globalAlpha = 1; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.fillStyle = p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
     return p.y < H + 20;
   });
+  if (YAG.length){ // yağmur tek kırpma + tek çizimle: 190 damla karede ucuz kalsın
+    const b = bolge(); cx.save(); cx.beginPath(); cx.rect(b.x,b.y,b.w,b.h); cx.clip(); cx.globalAlpha = .3; cx.strokeStyle = "#cfe6ff"; cx.lineWidth = 1.1; cx.beginPath();
+    YAG.forEach(p => { const x = b.x + p.u*b.w - p.v*b.h*.18, y = b.y + p.v*b.h; cx.moveTo(x,y); cx.lineTo(x - p.l*.18, y + p.l); }); cx.stroke(); cx.restore(); }
   cx.globalAlpha = 1; requestAnimationFrame(dongu);
 })(0);
 
@@ -633,7 +743,7 @@ function yerlestir(){
   const r = sahne.getBoundingClientRect(), D = Math.max(r.width, Math.min(r.height*1.5, r.width*1.1)), Y = D/1.5; // yanlardan en çok ~%5 kırp: nesneler %3-97 arasında
   kutular.forEach(k => Object.assign(k.style, {inset:"auto", left:(r.width-D)/2+"px", top:(r.height-Y)/2+"px", width:D+"px", height:Y+"px"}));
 }
-addEventListener("resize", yerlestir);
+addEventListener("resize", () => { yerlestir(); if (EFKCFG) imgOlc(); });
 if (TEMA.tamEkran) document.body.classList.add("tam");
 function arkaPlan(url){ oda.style.backgroundImage = `url("${url}")`; $("fon").style.backgroundImage = `url("${url}")`; }
 // Resimleri önceden yükle: geçişte siyah kare görünmesin
@@ -679,7 +789,7 @@ function nesneleriCiz(){
 async function odaGir(){
   const s = SAHNE[durum.oda], ad = T.odalar[durum.oda];
   arkaPlan(s.bg); oda.style.transform = ""; oda.classList.remove("yakin"); $("karanlik").classList.remove("acik");
-  ambiyansCal(TEMA.amb[durum.oda]); ortamParca(TEMA.parca[durum.oda]); anlikAyarla(TEMA.anlik[durum.oda]);
+  ambiyansCal(TEMA.amb[durum.oda]); ortamParca(TEMA.parca[durum.oda]); anlikAyarla(TEMA.anlik[durum.oda]); efektKur(TEMA.efekt && TEMA.efekt[durum.oda]);
   durum.kilit = [false,false]; nesneleriCiz(); perde(null);
   $("baslikKucuk").innerHTML = `${esc(OYUN.baslik)}<span id="odaAdi">${T.oda} ${durum.oda+1}/4 · ${esc(ad.ad)}</span>`;
   const bant = $("bant"); bant.innerHTML = `${esc(ad.soru)}<small>${durum.sinif ? T.sinifSec : T.ipucuSec}</small>`;
@@ -765,7 +875,7 @@ async function sonrakiOda(){
 async function cikisGir(){
   arkaPlan(CIKIS.bg); oda.style.transformOrigin = "50% 55%"; oda.style.transform = ""; oda.classList.remove("yakin");
   $("nesneler").innerHTML = ""; $("karanlik").classList.remove("acik");
-  ambiyansCal(TEMA.ambCikis); ortamParca(TEMA.parcaCikis); anlikAyarla(null);
+  ambiyansCal(TEMA.ambCikis); ortamParca(TEMA.parcaCikis); anlikAyarla(null); efektKur(TEMA.efektCikis);
   $("baslikKucuk").innerHTML = `${esc(OYUN.baslik)}<span id="odaAdi">${esc(T.cikisAd)}</span>`;
   $("bant").classList.remove("goster");
   await bekle(900);
@@ -799,7 +909,7 @@ async function bitir(kazandi){
   if (kazandi){
     ambiyansDur(1.5); anlikAyarla(null); SES.buyukKapi(); oda.style.transform = "scale(2.6)"; perde(null); await bekle(700); flas(); await bekle(150);
     arkaPlan(KURTULUS.bg); oda.style.transition = "none"; oda.style.transform = "scale(1.25)"; void oda.offsetWidth;
-    oda.style.transition = ""; oda.style.transform = ""; $("karanlik").classList.add("acik");
+    oda.style.transition = ""; oda.style.transform = ""; $("karanlik").classList.add("acik"); efektKur(TEMA.efektKurtulus);
     SES.kazan(); konfeti(); setTimeout(konfeti, 900);
   } else { SES.kaybet(); sars(); anlikAyarla(null); }
   tiktak(false);
@@ -817,7 +927,7 @@ async function bitir(kazandi){
 /* ---------- Başlangıç ---------- */
 function girisGoster(){
   arkaPlan(SAHNE[0].bg); oda.style.transform = ""; oda.classList.remove("yakin"); $("nesneler").innerHTML = ""; $("bant").classList.remove("goster");
-  istenenAmb = TEMA.amb[0]; ortamParca(TEMA.parca[0]);
+  istenenAmb = TEMA.amb[0]; ortamParca(TEMA.parca[0]); efektKur(TEMA.efekt && TEMA.efekt[0]);
   $("baslikKucuk").innerHTML = esc(T.ust);
   yaz($("gUst"), TEMA.ikon + " " + T.ust); yaz($("gBaslik"), OYUN.baslik); yaz($("gHikaye"), OYUN.hikaye);
   $("gYol").innerHTML = T.yol.map(y => `<span>${y}</span>`).join("");
@@ -833,7 +943,7 @@ $("oynaSinif").onclick = () => basla(true);
 $("tekrar").onclick = () => { SES.tik(); oda.style.transformOrigin = "50% 50%"; P = P.filter(p => ORTAM.includes(p.k)); tiktak(false); iris(async () => { sifirla(); girisGoster(); ambiyansCal(TEMA.amb[0]); }); };
 $("ses").onclick = () => { sesAcik = !sesAcik; yaz($("ses"), sesAcik ? "🔊" : "🔇"); if (sesAcik){ sesBaslat(); } else { ambiyansDur(); tiktak(false); } };
 
-requestAnimationFrame(() => { boyut(); yerlestir(); ortamParca(TEMA.parca[0]); });
+requestAnimationFrame(() => { boyut(); yerlestir(); ortamParca(TEMA.parca[0]); efektKur(TEMA.efekt && TEMA.efekt[0]); });
 sifirla(); girisGoster();
 window.__kacis = {OYUN, get durum(){ return durum; }, SAHNE, TEMA_AD};
 })();
