@@ -7,7 +7,9 @@ Genially tarzı 2D kaçış oyunu. 4 oda; her odada iki nesne, iki yol. Seçilen
 - Temalar (`"tema"` alanı):
   - `okul` (varsayılan): 1 kapı/dolap, 2 kitaplık/sandık, 3 bilgisayar/teleskop, 4 kasa/saat
   - `ciftlik`: 1 ahır kapısı/saman, 2 kuyu/kümes, 3 korkuluk/traktör, 4 ocak/kiler; gün batımından şafağa, odaya göre ambiyans ve parçacık (saman, ateşböceği, kıvılcım)
+  - `uzay`: tam ekran (`tamEkran:true`, yanlarda boşluk yok); 1 kontrol paneli/robot, 2 sera/cryo dolabı, 3 giysi dolabı/keşif aracı, 4 reaktör/ana bilgisayar, kaçış kapsülü; yıldız, su damlası ve enerji parçacıkları. Görseller üst/alt %20 kırpılacak şekilde çizildi
 - Yeni tema: `assets/<tema>/` altına 6 görsel, `assets/ses/<tema>/` altına sesler, `TEMALAR` içine bir blok
+- Tam ekran tema: görselleri önemli nesneler %22-78 yükseklik bandında kalacak şekilde üret; motor sahneyi "cover" olarak yerleştirir, yanlardan en çok ~%5 kırpar
 - AI yalnızca ince HTML üretir: `<script type="application/json" id="oyun">{...}</script><script src="https://talent14-edu.github.io/kacis-odasi/boot.js"></script>`
 
 Görseller: Codex ile üretildi. Sesler: [Mixkit](https://mixkit.co/free-sound-effects/) (Mixkit Sound Effects Free License).
